@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+  <title>Cate Rozzie · Complete Termux Learning</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      background: #060b14;
+      color: #e0e5f0;
+      padding: 0.5rem;
+      min-height: 100vh;
+    }
+
+    .main-container {
+      max-width: 900px;
+      margin: 0 auto;
+      background: rgba(13, 20, 38, 0.95);
+      border-radius: 2rem;
+      padding: 1.5rem;
+      border: 1px solid #1e3a5f;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.7);
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid #1e3a5f;
+    }
+
+    .logo {
+      font-size: 2.2rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #60a5fa, #a78bfa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .user-badge {
+      background: #1e293b;
+      padding: 0.5rem 1.2rem;
+      border-radius: 2rem;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* Navigation tabs */
+    .nav-tabs {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+    }
+
+    .nav-tab {
+      padding: 0.7rem 1.3rem;
+      border-radius: 2rem;
+      background: #1e293b;
+      border: 1px solid #334155;
+      color: #cbd5e1;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: all 0.2s;
+    }
+
+    .nav-tab.active {
+      background: #2563eb;
+      border-color: #3b82f6;
+      color: white;
+      box-shadow: 0 4px 15px rgba(37,99,235,0.4);
+    }
+
+    .nav-tab:hover {
+      border-color: #60a5fa;
+    }
+
+    /* Cards */
+    .card {
+      background: #111827;
+      border-radius: 1.5rem;
+      padding: 1.3rem;
+      margin: 1rem 0;
+      border: 1px solid #2d3648;
+    }
+
+    .card-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 0.8rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* Command grid */
+    .cmd-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 0.4rem;
+    }
+
+    .cmd {
+      background: #0a0e17;
+      padding: 0.4rem 0.8rem;
+      border-radius: 1.5rem;
+      font-family: 'Courier New', monospace;
+      font-size: 0.8rem;
+      color: #7dd3fc;
+      border: 1px solid #1e3a5f;
+      text-align: center;
+    }
+
+    /* Terminal preview */
+    .terminal {
+      background: #000;
+      border-radius: 1rem;
+      padding: 1rem;
+      font-family: 'Courier New', monospace;
+      color: #0f0;
+      border: 1px solid #333;
+      margin: 0.8rem 0;
+      font-size: 0.85rem;
+      line-height: 1.5;
+    }
+
+    .terminal .dollar { color: #0f0; }
+    .terminal .out { color: #ccc; }
+
+    /* Buttons */
+    .btn {
+      padding: 0.7rem 1.4rem;
+      border-radius: 2rem;
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: 0.2s;
+    }
+
+    .btn-primary {
+      background: #2563eb;
+      color: white;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid #4b5563;
+      color: #d1d5db;
+    }
+
+    .btn-green {
+      background: #059669;
+      color: white;
+    }
+
+    .btn:hover {
+      opacity: 0.9;
+      transform: translateY(-1px);
+    }
+
+    /* Inputs */
+    input, textarea {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border-radius: 1rem;
+      background: #1e293b;
+      border: 1px solid #475569;
+      color: white;
+      margin: 0.4rem 0;
+      font-size: 0.9rem;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    /* Forms */
+    .form-group {
+      margin: 0.6rem 0;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.8rem;
+      color: #94a3b8;
+      margin-bottom: 0.2rem;
+    }
+
+    .password-row {
+      display: flex;
+      gap: 0.3rem;
+    }
+
+    .password-row input {
+      flex: 1;
+    }
+
+    .password-row button {
+      padding: 0.5rem 1rem;
+      background: #374151;
+      border: 1px solid #4b5563;
+      color: white;
+      border-radius: 1rem;
+      cursor: pointer;
+    }
+
+    /* Warning box */
+    .warning {
+      background: #450a0a;
+      border: 1px solid #dc2626;
+      border-radius: 1rem;
+      padding: 1rem;
+      color: #fecaca;
+    }
+
+    .warning ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .warning li {
+      margin: 0.3rem 0;
+    }
+
+    /* Support button */
+    .support-btn {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      background: #7c3aed;
+      color: white;
+      padding: 0.8rem 1.5rem;
+      border-radius: 2.5rem;
+      border: none;
+      font-weight: 700;
+      cursor: pointer;
+      z-index: 99;
+      box-shadow: 0 8px 25px rgba(124,58,237,0.5);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.85);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal.show {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #111827;
+      padding: 2rem;
+      border-radius: 1.5rem;
+      max-width: 450px;
+      width: 90%;
+      border: 1px solid #3b82f6;
+    }
+
+    /* Sections */
+    .section {
+      display: none;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    .flex-row {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .message {
+      color: #fbbf24;
+      font-size: 0.85rem;
+      margin-top: 0.5rem;
+    }
+
+    @media (max-width: 600px) {
+      .main-container { padding: 1rem; }
+      .logo { font-size: 1.6rem; }
+      .cmd-grid { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+
+<div class="main-container">
+  <!-- Header -->
+  <div class="header">
+    <div class="logo">💻 Cate Rozzie</div>
+    <div class="user-badge" id="userBadge">
+      <i class="fas fa-circle" style="color:#6b7280; font-size:0.6rem;"></i> Guest
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <div class="nav-tabs">
+    <div class="nav-tab active" data-section="home">🏠 Home (Learn Termux)</div>
+    <div class="nav-tab" data-section="ethical">🛡️ Ethical Toolkit</div>
+    <div class="nav-tab" data-section="account">👤 Account</div>
+  </div>
+
+  <!-- ==================== HOME SECTION ==================== -->
+  <div class="section active" id="homeSection">
+    <!-- Install & Setup -->
+    <div class="card">
+      <div class="card-title">📥 1. Install & First Setup</div>
+      <p>Download Termux from <strong>F-Droid</strong> (NOT Play Store). Then run:</p>
+      <div class="terminal">
+        <span class="dollar">$</span> pkg update && pkg upgrade -y<br>
+        <span class="dollar">$</span> termux-setup-storage
+      </div>
+    </div>
+
+    <!-- Files & Directory -->
+    <div class="card">
+      <div class="card-title">📁 2. Files & Directory Commands</div>
+      <div class="cmd-grid">
+        <span class="cmd">ls</span>
+        <span class="cmd">cd folder</span>
+        <span class="cmd">cd ..</span>
+        <span class="cmd">pwd</span>
+        <span class="cmd">mkdir name</span>
+        <span class="cmd">rm file</span>
+        <span class="cmd">rm -rf folder</span>
+        <span class="cmd">cp file1 file2</span>
+        <span class="cmd">mv file folder</span>
+      </div>
+    </div>
+
+    <!-- Package Management -->
+    <div class="card">
+      <div class="card-title">📦 3. Package Management</div>
+      <div class="cmd-grid">
+        <span class="cmd">pkg update</span>
+        <span class="cmd">pkg upgrade</span>
+        <span class="cmd">pkg install [pkg]</span>
+        <span class="cmd">pkg uninstall [pkg]</span>
+        <span class="cmd">pkg search [name]</span>
+      </div>
+      <p style="margin-top:0.5rem;"><strong>Examples:</strong></p>
+      <span class="cmd">pkg install python</span>
+      <span class="cmd">pkg install php</span>
+      <span class="cmd">pkg install git</span>
+      <span class="cmd">pkg install nodejs</span>
+    </div>
+
+    <!-- Internet / Download -->
+    <div class="card">
+      <div class="card-title">🌐 4. Internet / Download</div>
+      <span class="cmd">wget [url]</span>
+      <span class="cmd">curl [url]</span>
+      <p style="margin-top:0.3rem;">Example: <span class="cmd">wget https://example.com/file.zip</span></p>
+    </div>
+
+    <!-- Programming Tools -->
+    <div class="card">
+      <div class="card-title">💻 5. Programming Tools</div>
+      <div class="cmd-grid">
+        <span class="cmd">python file.py</span>
+        <span class="cmd">php file.php</span>
+        <span class="cmd">node file.js</span>
+        <span class="cmd">bash file.sh</span>
+      </div>
+    </div>
+
+    <!-- Git Commands -->
+    <div class="card">
+      <div class="card-title">🔧 6. Git Commands</div>
+      <div class="cmd-grid">
+        <span class="cmd">git clone [url]</span>
+        <span class="cmd">git init</span>
+        <span class="cmd">git add .</span>
+        <span class="cmd">git commit -m "msg"</span>
+        <span class="cmd">git push</span>
+        <span class="cmd">git pull</span>
+      </div>
+    </div>
+
+    <!-- Storage & System -->
+    <div class="card">
+      <div class="card-title">💾 7. Storage & System</div>
+      <span class="cmd">termux-setup-storage</span>
+      <span class="cmd">clear</span>
+      <span class="cmd">exit</span>
+      <span class="cmd">whoami</span>
+      <span class="cmd">uname -a</span>
+    </div>
+
+    <!-- Permissions & Networking -->
+    <div class="card">
+      <div class="card-title">🔒 8. Permissions & Networking</div>
+      <span class="cmd">chmod +x file</span>
+      <span class="cmd">ping google.com</span>
+      <span class="cmd">ifconfig</span>
+      <span class="cmd">ip a</span>
+    </div>
+
+    <!-- Useful Tools -->
+    <div class="card">
+      <div class="card-title">🛠️ 9. Useful Tools to Install</div>
+      <div class="cmd-grid">
+        <span class="cmd">pkg install python</span>
+        <span class="cmd">pkg install git</span>
+        <span class="cmd">pkg install nano</span>
+        <span class="cmd">pkg install vim</span>
+        <span class="cmd">pkg install openssh</span>
+        <span class="cmd">pkg install nodejs</span>
+        <span class="cmd">pkg install php</span>
+        <span class="cmd">pkg install wget</span>
+      </div>
+    </div>
+
+    <!-- Text Editing -->
+    <div class="card">
+      <div class="card-title">✏️ 10. Text Editing</div>
+      <span class="cmd">nano file.txt</span>
+      <span class="cmd">vim file.txt</span>
+    </div>
+
+    <!-- Termux Visual -->
+    <div class="card">
+      <div class="card-title">🖥️ How Termux Looks</div>
+      <div class="terminal">
+        <span class="dollar">$</span> pkg update<br>
+        <span class="out">Hit:1 https://termux.net stable InRelease</span><br>
+        <span class="dollar">$</span> pkg install python<br>
+        <span class="out">Setting up python (3.11)...</span><br>
+        <span class="dollar">$</span> echo "Cate Rozzie is learning"<br>
+        <span class="out">Cate Rozzie is learning</span><br>
+        <span class="dollar">$</span> <span style="color:#ff0;">▮</span>
+      </div>
+    </div>
+
+    <!-- Project Editor -->
+    <div class="card">
+      <div class="card-title">⌨️ Your Project Editor (Test Your Knowledge)</div>
+      <textarea id="projectCode" placeholder="Type a command... e.g., echo 'Hello World'">echo "Hello from Cate Rozzie"</textarea>
+      <div class="flex-row" style="margin-top:0.5rem;">
+        <button class="btn btn-primary" id="runCodeBtn"><i class="fas fa-play"></i> Run Code</button>
+        <button class="btn btn-outline" id="clearCodeBtn"><i class="fas fa-eraser"></i> Clear</button>
+      </div>
+      <div class="terminal" id="codeOutput" style="margin-top:0.5rem;">
+        <span class="dollar">$</span> Waiting for your code...
+      </div>
+    </div>
+
+    <!-- GitHub Deploy -->
+    <div class="card" style="background:#0a0f1a;">
+      <div class="card-title">🚀 Deploy with GitHub</div>
+      <p>Push your code from Termux:</p>
+      <div class="terminal">
+        <span class="dollar">$</span> git init<br>
+        <span class="dollar">$</span> git add .<br>
+        <span class="dollar">$</span> git commit -m "first commit"<br>
+        <span class="dollar">$</span> git remote add origin [YOUR_REPO_URL]<br>
+        <span class="dollar">$</span> git push -u origin main
+      </div>
+      <p style="margin-top:0.5rem;">Then enable <strong>GitHub Pages</strong> in repository settings.</p>
+    </div>
+  </div>
+
+  <!-- ==================== ETHICAL SECTION ==================== -->
+  <div class="section" id="ethicalSection">
+    <div class="card">
+      <div class="card-title">⚙️ 1. First Setup (IMPORTANT)</div>
+      <div class="terminal">
+        <span class="dollar">$</span> pkg update && pkg upgrade -y<br>
+        <span class="dollar">$</span> pkg install git python php curl wget nano -y<br>
+        <span class="dollar">$</span> termux-setup-storage
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🌐 2. Network & Info Tools</div>
+      <p><span class="cmd">pkg install nmap</span> <span class="cmd">nmap 127.0.0.1</span></p>
+      <p style="color:#a7f3d0;">👉 checking devices on your own network, testing open ports</p>
+      <p><span class="cmd">pkg install net-tools</span> <span class="cmd">ifconfig</span></p>
+      <p><span class="cmd">ping google.com</span></p>
+      <p><span class="cmd">pkg install traceroute</span> <span class="cmd">traceroute google.com</span></p>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🔐 3. Password & Hash Tools (ETHICAL USE ONLY)</div>
+      <p>Hashing with Python:</p>
+      <div class="terminal">
+        <span class="dollar">$</span> python<br>
+        >>> import hashlib<br>
+        >>> print(hashlib.sha256(b"hello").hexdigest())
+      </div>
+      <p><span class="cmd">pkg install john</span> - John the Ripper (test your own hashes)</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📁 4. Web Testing Environment (LOCAL ONLY)</div>
+      <p><span class="cmd">php -S 127.0.0.1:8080</span> - local PHP server</p>
+      <p><span class="cmd">pkg install sqlite</span> <span class="cmd">sqlite3 test.db</span></p>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🧪 5. Web Security Testing (LEGAL LAB USE ONLY)</div>
+      <p><span class="cmd">pkg install curl wget</span></p>
+      <p><span class="cmd">curl http://example.com</span></p>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🧰 6. Git + Bug Bounty Setup</div>
+      <p><span class="cmd">pkg install git</span></p>
+      <p><span class="cmd">git clone https://github.com/</span> (ethical learning repos only)</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🐍 7. Python Security Toolkit</div>
+      <p><span class="cmd">pkg install python</span></p>
+      <p><span class="cmd">pip install requests</span> <span class="cmd">pip install beautifulsoup4</span></p>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📡 8. WiFi / Network Info (SAFE ONLY)</div>
+      <p><span class="cmd">ip a</span> <span class="cmd">netstat -tuln</span></p>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🧱 9. Basic Security Lab Structure</div>
+      <div class="terminal">
+        <span class="dollar">$</span> mkdir cyber-lab<br>
+        <span class="dollar">$</span> cd cyber-lab<br>
+        <span class="dollar">$</span> mkdir scans reports scripts
+      </div>
+    </div>
+
+    <div class="warning">
+      <h3>⚠️ IMPORTANT RULES</h3>
+      <ul>
+        <li>✅ Use ONLY for: your own websites, your own apps, authorized bug bounty programs, learning cybersecurity</li>
+        <li>❌ NOT for: accessing others' accounts, breaking into systems, unauthorized scanning</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🚀 BONUS: One-Click Setup Script</div>
+      <p>Create <span class="cmd">setup.sh</span> and run <span class="cmd">bash setup.sh</span> to install everything automatically.</p>
+    </div>
+  </div>
+
+  <!-- ==================== ACCOUNT SECTION ==================== -->
+  <div class="section" id="accountSection">
+    <div class="card">
+      <div class="card-title">🔑 Login</div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="loginEmail" placeholder="your@email.com">
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <div class="password-row">
+          <input type="password" id="loginPassword" placeholder="Enter password">
+          <button id="toggleLoginPass"><i class="fas fa-eye"></i></button>
+        </div>
+      </div>
+      <button class="btn btn-primary" id="loginBtn" style="width:100%;">Login</button>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📝 Create Account</div>
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" id="signupName" placeholder="Cate Rozzie">
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="signupEmail" placeholder="your@email.com">
+      </div>
+      <div class="form-group">
+        <label>Password (min 8 chars, letters & numbers)</label>
+        <div class="password-row">
+          <input type="password" id="signupPassword" placeholder="Strong password">
+          <button id="toggleSignupPass"><i class="fas fa-eye"></i></button>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Confirm Password</label>
+        <input type="password" id="signupConfirm" placeholder="Repeat password">
+      </div>
+      <button class="btn btn-green" id="signupBtn" style="width:100%;">Create Account</button>
+    </div>
+
+    <button class="btn btn-outline" id="logoutBtn" style="width:100%; margin-top:1rem; display:none;">
+      <i class="fas fa-sign-out-alt"></i> Logout
+    </button>
+    <div class="message" id="accountMessage"></div>
+  </div>
+</div>
+
+<!-- Support Button -->
+<button class="support-btn" id="supportBtn">
+  <i class="fas fa-headset"></i> Support
+</button>
+
+<!-- Support Modal -->
+<div class="modal" id="supportModal">
+  <div class="modal-box">
+    <h3><i class="fas fa-life-ring"></i> Need Help?</h3>
+    <p style="margin:0.8rem 0; color:#94a3b8;">Describe your Termux problem or question.</p>
+    <textarea id="supportMessage" placeholder="e.g., pkg install fails..."></textarea>
+    <div class="flex-row" style="margin-top:1rem;">
+      <button class="btn btn-primary" id="sendSupportBtn">Send Message</button>
+      <button class="btn btn-outline" id="closeSupportBtn">Cancel</button>
+    </div>
+    <p id="supportFeedback" style="color:#7dd3fc; margin-top:0.5rem; font-size:0.85rem;"></p>
+  </div>
+</div>
+
+<script>
+(function() {
+  // State
+  let currentUser = null;
+
+  // Navigation
+  const tabs = document.querySelectorAll('.nav-tab');
+  const sections = document.querySelectorAll('.section');
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      const sectionName = tab.getAttribute('data-section');
+      tabs.forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      sections.forEach(s => s.classList.remove('active'));
+      if (sectionName === 'home') document.getElementById('homeSection').classList.add('active');
+      if (sectionName === 'ethical') document.getElementById('ethicalSection').classList.add('active');
+      if (sectionName === 'account') document.getElementById('accountSection').classList.add('active');
+    });
+  });
+
+  // User badge
+  const userBadge = document.getElementById('userBadge');
+  const logoutBtn = document.getElementById('logoutBtn');
+  const accountMessage = document.getElementById('accountMessage');
+
+  function updateUI() {
+    if (currentUser) {
+      userBadge.innerHTML = `<i class="fas fa-circle" style="color:#4ade80; font-size:0.6rem;"></i> ${currentUser.name}`;
+      logoutBtn.style.display = 'block';
+    } else {
+      userBadge.innerHTML = `<i class="fas fa-circle" style="color:#6b7280; font-size:0.6rem;"></i> Guest`;
+      logoutBtn.style.display = 'none';
+    }
+  }
+
+  // Toggle password visibility
+  function togglePass(inputId, btnId) {
+    const input = document.getElementById(inputId);
+    const btn = document.getElementById(btnId);
+    btn.addEventListener('click', () => {
+      const type = input.getAttribute('type') === 'password' ? 'text' : 'password';
+      input.setAttribute('type', type);
+      btn.querySelector('i').classList.toggle('fa-eye');
+      btn.querySelector('i').classList.toggle('fa-eye-slash');
+    });
+  }
+  togglePass('loginPassword', 'toggleLoginPass');
+  togglePass('signupPassword', 'toggleSignupPass');
+
+  // Login
+  document.getElementById('loginBtn').addEventListener('click', () => {
+    const email = document.getElementById('loginEmail').value.trim();
+    const pass = document.getElementById('loginPassword').value;
+    if (!email || !pass) { accountMessage.textContent = 'Please fill all fields.'; return; }
+    if (!email.includes('@')) { accountMessage.textContent = 'Enter a valid email.'; return; }
+    currentUser = { name: email.split('@')[0], email };
+    updateUI();
+    accountMessage.textContent = `✅ Welcome, ${currentUser.name}!`;
+    document.getElementById('loginEmail').value = '';
+    document.getElementById('loginPassword').value = '';
+  });
+
+  // Signup
+  document.getElementById('signupBtn').addEventListener('click', () => {
+    const name = document.getElementById('signupName').value.trim();
+    const email = document.getElementById('signupEmail').value.trim();
+    const pass = document.getElementById('signupPassword').value;
+    const confirm = document.getElementById('signupConfirm').value;
+    if (!name || !email || !pass || !confirm) { accountMessage.textContent = 'All fields are required.'; return; }
+    if (pass.length < 8 || !/\d/.test(pass) || !/[a-zA-Z]/.test(pass)) {
+      accountMessage.textContent = 'Password must be 8+ chars with letters and numbers.'; return;
+    }
+    if (pass !== confirm) { accountMessage.textContent = 'Passwords do not match.'; return; }
+    currentUser = { name, email };
+    updateUI();
+    accountMessage.textContent = `🎉 Account created! Welcome ${name}!`;
+    document.getElementById('signupName').value = '';
+    document.getElementById('signupEmail').value = '';
+    document.getElementById('signupPassword').value = '';
+    document.getElementById('signupConfirm').value = '';
+  });
+
+  // Logout
+  logoutBtn.addEventListener('click', () => {
+    currentUser = null;
+    updateUI();
+    accountMessage.textContent = 'Logged out successfully.';
+  });
+
+  // Project code execution
+  document.getElementById('runCodeBtn').addEventListener('click', () => {
+    const code = document.getElementById('projectCode').value.trim();
+    const output = document.getElementById('codeOutput');
+    if (!code) {
+      output.innerHTML = '<span class="dollar">$</span> (empty)';
+      return;
+    }
+    const lower = code.toLowerCase();
+    let result = '';
+    if (lower.startsWith('echo')) {
+      result = code.substring(4).trim().replace(/^["']|["']$/g, '') || '(echo)';
+    } else if (lower.startsWith('pkg install')) {
+      result = `Installing ${code.substring(11).trim()}... ✅ Done`;
+    } else if (lower === 'pkg update') {
+      result = 'Repository update complete.';
+    } else if (lower === 'ls') {
+      result = 'Documents  script.sh  storage';
+    } else if (lower === 'pwd') {
+      result = '/data/data/com.termux/files/home';
+    } else if (lower.startsWith('python')) {
+      result = 'Python 3.11 (simulated)';
+    } else {
+      result = `bash: ${code.split(' ')[0]}: command not found`;
+    }
+    output.innerHTML = `<span class="dollar">$</span> ${code}\n<span class="out">${result}</span>`;
+  });
+
+  document.getElementById('clearCodeBtn').addEventListener('click', () => {
+    document.getElementById('projectCode').value = '';
+    document.getElementById('codeOutput').innerHTML = '<span class="dollar">$</span> Waiting for your code...';
+  });
+
+  // Support modal
+  const supportModal = document.getElementById('supportModal');
+  document.getElementById('supportBtn').addEventListener('click', () => {
+    supportModal.classList.add('show');
+    document.getElementById('supportFeedback').textContent = '';
+    document.getElementById('supportMessage').value = '';
+  });
+  document.getElementById('closeSupportBtn').addEventListener('click', () => {
+    supportModal.classList.remove('show');
+  });
+  document.getElementById('sendSupportBtn').addEventListener('click', () => {
+    const msg = document.getElementById('supportMessage').value.trim();
+    if (!msg) {
+      document.getElementById('supportFeedback').textContent = 'Please describe your problem.';
+      return;
+    }
+    document.getElementById('supportFeedback').textContent = '✅ Message sent! We will help you soon. (demo)';
+    document.getElementById('supportMessage').value = '';
+  });
+  supportModal.addEventListener('click', (e) => {
+    if (e.target === supportModal) supportModal.classList.remove('show');
+  });
+
+  updateUI();
+})();
+</script>
+
+</body>
+</html>
